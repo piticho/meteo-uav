@@ -108,6 +108,20 @@ footer a{color:inherit}
 a{color:var(--accent)}
 .leaflet-popup-content{font-size:13px;max-height:260px;overflow:auto}
 #btnFull{display:flex;align-items:center;padding:6px 8px}
+/* ===================== v2.2 ===================== */
+.profile{padding:0;overflow:hidden;transition:border-color .15s}
+.profile.open{border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
+.phead{width:100%;display:flex;align-items:center;gap:8px;background:none;border:0;color:var(--text);padding:10px 12px;cursor:pointer;text-align:left;font:inherit}
+.phead .ptxt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.phead .pl1{display:flex;align-items:center;gap:8px;min-width:0}
+.phead .pname{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.phead .psum{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.phead .chev{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--card2);border:1px solid var(--line);flex:none;transition:transform .2s}
+.phead .chev svg{width:14px;height:14px;fill:none;stroke:var(--muted);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.profile.open .phead .chev{transform:rotate(180deg)}
+.profile .pbody{display:none;padding:0 12px 12px}
+.profile.open .pbody{display:block}
+.tag.act{background:var(--go-bg);color:var(--go);margin-left:0}
 /* ===================== v2.1 ===================== */
 .banner{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between;background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));color:var(--text);border-radius:14px;padding:10px 12px;margin-bottom:12px}
 .banner .row{gap:8px}
@@ -430,7 +444,7 @@ footer .fb a{border-radius:12px;background:var(--card);box-shadow:var(--shadow)}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/satellite.js/5.0.0/satellite.min.js"></script>
 <script>
 "use strict";
-const VERSION = "2.1";
+const VERSION = "2.2";
 const droneSvg = s => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="vertical-align:-2px"><circle cx="5" cy="5" r="3"/><circle cx="19" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M7.2 7.2l2.8 2.8M16.8 7.2L14 10M7.2 16.8L10 14M16.8 16.8L14 14"/><rect x="9.5" y="9.5" width="5" height="5" rx="1.2" fill="currentColor"/></svg>`;
 /* ============ utilidades ============ */
 const $ = s => document.querySelector(s);
@@ -464,7 +478,7 @@ es:{
   satNote:"Marca las constelaciones que usa tu receptor. Se cuentan los satélites por encima de esa elevación (sin tener en cuenta edificios ni montes). GPS y GLONASS usan las listas de satélites operativos de CelesTrak; las de Galileo y BeiDou pueden incluir satélites que no estén en servicio, así que esos recuentos son aproximados.",
   aircraftLimits:"Aparatos y límites", aircraftNote:"Los valores de ejemplo son orientativos: ajústalos a tu aparato y a tu experiencia. Se guardan solo en este navegador.",
   addAircraft:"+ Añadir aparato", share:"Compartir", shareNote:"Copia un enlace que abre la app directamente en la ubicación actual.", shareBtn:"Copiar enlace a este sitio", fullscreen:"Pantalla completa", fullEnter:"Pantalla completa", fullExit:"Salir de pantalla completa", fullFail:"Este navegador no permite la pantalla completa.", fullNote:"Para usarla siempre sin la barra de direcciones, instálala: en el menú del navegador elige «Añadir a pantalla de inicio» o «Instalar app» y ábrela desde el icono que aparece. Mientras tanto, el botón de pantalla completa de la cabecera la activa al momento.", installBtn:"Instalar Meteo UAV",
-  footer:'<span class="fb"><a href="https://github.com/piticho/meteo-uav" target="_blank" rel="noopener">⭐ Dale una estrella en GitHub</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSdbKKGQpp95phzWRvtR1RsX-bzu9wl9WQBLEYXG8_vVTcPxWw/viewform" target="_blank" rel="noopener">💬 Envía tu opinión</a></span>Meteo UAV v{v} · <a href="#" class="legalLink">Aviso legal y fuentes</a> · Fuentes: previsión <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0) · índice Kp <a href="https://www.swpc.noaa.gov/" target="_blank" rel="noopener">NOAA SWPC</a> · órbitas <a href="https://celestrak.org/" target="_blank" rel="noopener">CelesTrak</a> · zonas UAS <a href="https://drones.enaire.es/" target="_blank" rel="noopener">ENAIRE</a> · mapa y ortofoto © <a href="https://www.ign.es/" target="_blank" rel="noopener">IGN</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>. Herramienta informativa: la decisión de volar y el cumplimiento de la normativa son responsabilidad del piloto.',
+  footer:'<span class="fb"><a href="https://github.com/piticho/meteo-uav" target="_blank" rel="noopener">⭐ Dale una estrella en GitHub</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSdbKKGQpp95phzWRvtR1RsX-bzu9wl9WQBLEYXG8_vVTcPxWw/viewform" target="_blank" rel="noopener">💬 Envía tu opinión</a></span>Meteo UAV v{v} · por Santiago Luria · <a href="#" class="legalLink">Aviso legal y fuentes</a> · Fuentes: previsión <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0) · índice Kp <a href="https://www.swpc.noaa.gov/" target="_blank" rel="noopener">NOAA SWPC</a> · órbitas <a href="https://celestrak.org/" target="_blank" rel="noopener">CelesTrak</a> · zonas UAS <a href="https://drones.enaire.es/" target="_blank" rel="noopener">ENAIRE</a> · mapa y ortofoto © <a href="https://www.ign.es/" target="_blank" rel="noopener">IGN</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>. Herramienta informativa: la decisión de volar y el cumplimiento de la normativa son responsabilidad del piloto.',
   location:"Ubicación", searchPh:"Pueblo, ciudad o lugar…", search:"Buscar", dMyPos:"📡 Mi posición", dMap:"🗺 Elegir en el mapa", dFav:"☆ Guardar actual", favorites:"Favoritos", close:"Cerrar",
   // dinámicos
   loading:"Cargando datos…", queryingEnaire:"Consultando ENAIRE…", calcSats:"Calculando satélites…", now:"Ahora",
@@ -529,7 +543,7 @@ en:{
   satNote:"Tick the constellations your receiver uses. Satellites above that elevation are counted (buildings and hills are not taken into account). GPS and GLONASS use CelesTrak's operational lists; the Galileo and BeiDou lists may include satellites that are not in service, so those counts are approximate.",
   aircraftLimits:"Aircraft and limits", aircraftNote:"The example values are only a starting point: adjust them to your aircraft and your experience. They are stored in this browser only.",
   addAircraft:"+ Add aircraft", share:"Share", shareNote:"Copy a link that opens the app directly at the current location.", shareBtn:"Copy link to this place", fullscreen:"Full screen", fullEnter:"Full screen", fullExit:"Exit full screen", fullFail:"This browser doesn't allow full screen.", fullNote:"To always use it without the address bar, install it: in the browser menu choose “Add to Home screen” or “Install app” and open it from the new icon. Meanwhile, the full-screen button in the header switches it on right away.", installBtn:"Install Meteo UAV",
-  footer:'<span class="fb"><a href="https://github.com/piticho/meteo-uav" target="_blank" rel="noopener">⭐ Star it on GitHub</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSdbKKGQpp95phzWRvtR1RsX-bzu9wl9WQBLEYXG8_vVTcPxWw/viewform" target="_blank" rel="noopener">💬 Send feedback</a></span>Meteo UAV v{v} · <a href="#" class="legalLink">Legal notice and sources</a> · Sources: forecast <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0) · Kp index <a href="https://www.swpc.noaa.gov/" target="_blank" rel="noopener">NOAA SWPC</a> · orbits <a href="https://celestrak.org/" target="_blank" rel="noopener">CelesTrak</a> · UAS zones <a href="https://drones.enaire.es/" target="_blank" rel="noopener">ENAIRE</a> · map and imagery © <a href="https://www.ign.es/" target="_blank" rel="noopener">IGN</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>. Information tool: the decision to fly and compliance with the rules are the pilot\'s responsibility.',
+  footer:'<span class="fb"><a href="https://github.com/piticho/meteo-uav" target="_blank" rel="noopener">⭐ Star it on GitHub</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSdbKKGQpp95phzWRvtR1RsX-bzu9wl9WQBLEYXG8_vVTcPxWw/viewform" target="_blank" rel="noopener">💬 Send feedback</a></span>Meteo UAV v{v} · by Santiago Luria · <a href="#" class="legalLink">Legal notice and sources</a> · Sources: forecast <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0) · Kp index <a href="https://www.swpc.noaa.gov/" target="_blank" rel="noopener">NOAA SWPC</a> · orbits <a href="https://celestrak.org/" target="_blank" rel="noopener">CelesTrak</a> · UAS zones <a href="https://drones.enaire.es/" target="_blank" rel="noopener">ENAIRE</a> · map and imagery © <a href="https://www.ign.es/" target="_blank" rel="noopener">IGN</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>. Information tool: the decision to fly and compliance with the rules are the pilot\'s responsibility.',
   location:"Location", searchPh:"Town, city or place…", search:"Search", dMyPos:"📡 My position", dMap:"🗺 Pick on the map", dFav:"☆ Save current", favorites:"Favourites", close:"Close",
   loading:"Loading data…", queryingEnaire:"Querying ENAIRE…", calcSats:"Calculating satellites…", now:"Now",
   vGo:"Good conditions", vWarn:"Caution", vNogo:"Better not fly", allWithin:"Everything within the limits of “{p}”.",
@@ -576,6 +590,7 @@ en:{
 }};
 /* ---- textos v2 ---- */
 Object.assign(I18N.es,{
+  profSum:"{a} m · viento máx. {w}",
   legalT:"Aviso legal y fuentes", legalWelcomeT:"Antes de empezar", understood:"Entendido", legalMore:"Ver aviso completo",
   legalShort:"Meteo UAV es una herramienta gratuita y solo informativa. Los datos vienen de servicios de terceros y pueden tener errores o retrasos. La decisión de volar y el cumplimiento de la normativa son responsabilidad tuya como piloto: comprueba siempre las zonas y los NOTAM en ENAIRE Drones.",
   legalHtml:'<p><b>Aviso</b></p><p>Meteo UAV es una herramienta gratuita y meramente informativa. Los datos proceden de servicios de terceros y pueden contener errores, retrasos o diferencias con la realidad. El autor no garantiza su exactitud ni su disponibilidad, y no se hace responsable de las decisiones que se tomen a partir de ellos ni de sus consecuencias.</p><p>La decisión de volar, la comprobación de las zonas y los NOTAM en las fuentes oficiales y el cumplimiento de la normativa vigente son responsabilidad exclusiva del piloto. La referencia oficial de zonas y NOTAM es <a href="https://drones.enaire.es/" target="_blank" rel="noopener">ENAIRE Drones</a>.</p><p><b>Fuentes de datos</b></p><ul><li>Previsión meteorológica y calidad del aire: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0)</li><li>Índice Kp: <a href="https://www.swpc.noaa.gov/" target="_blank" rel="noopener">NOAA Space Weather Prediction Center</a></li><li>Órbitas de satélites: <a href="https://celestrak.org/" target="_blank" rel="noopener">CelesTrak</a></li><li>Zonas UAS, NOTAM y zonas medioambientales: <a href="https://www.enaire.es/" target="_blank" rel="noopener">ENAIRE</a></li><li>Radar de lluvia: <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">Weather data by RainViewer</a></li><li>Mapas: <a href="https://www.ign.es/" target="_blank" rel="noopener">Instituto Geográfico Nacional (IGN)</a> y <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></li></ul>',
@@ -596,6 +611,7 @@ Object.assign(I18N.es,{
   stOk:"dentro de límites", stMeh:"cerca del límite", stBad:"fuera de límites"
 });
 Object.assign(I18N.en,{
+  profSum:"{a} m · max wind {w}",
   legalT:"Legal notice and sources", legalWelcomeT:"Before you start", understood:"Got it", legalMore:"Read the full notice",
   legalShort:"Meteo UAV is a free tool for information only. Its data comes from third-party services and may contain errors or delays. The decision to fly and complying with the regulations are your responsibility as the pilot: always check zones and NOTAM in ENAIRE Drones.",
   legalHtml:'<p><b>Notice</b></p><p>Meteo UAV is a free tool for information only. Its data comes from third-party services and may contain errors, delays or differences from reality. The author does not guarantee its accuracy or availability, and accepts no responsibility for decisions made based on it or their consequences.</p><p>The decision to fly, checking zones and NOTAM in the official sources, and complying with the regulations in force are solely the pilot\'s responsibility. The official reference for zones and NOTAM in Spain is <a href="https://drones.enaire.es/" target="_blank" rel="noopener">ENAIRE Drones</a>.</p><p><b>Data sources</b></p><ul><li>Weather forecast and air quality: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0)</li><li>Kp index: <a href="https://www.swpc.noaa.gov/" target="_blank" rel="noopener">NOAA Space Weather Prediction Center</a></li><li>Satellite orbits: <a href="https://celestrak.org/" target="_blank" rel="noopener">CelesTrak</a></li><li>UAS zones, NOTAM and environmental areas: <a href="https://www.enaire.es/" target="_blank" rel="noopener">ENAIRE</a></li><li>Rain radar: <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">Weather data by RainViewer</a></li><li>Maps: <a href="https://www.ign.es/" target="_blank" rel="noopener">Instituto Geográfico Nacional (IGN)</a> and <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></li></ul>',
@@ -1398,22 +1414,27 @@ function chartHeights(p){
 /* "30, 60 120" -> [30,60,120]: enteros entre 11 y 2000 m, sin repetir, como mucho 5. */
 const parseHeights = s => [...new Set(String(s).split(/[^0-9.]+/).map(Number).filter(n=>isFinite(n)&&n>10&&n<=2000).map(Math.round))].sort((a,b)=>a-b).slice(0,5);
 const PF = [["alt","pAlt"],["wind","pWind"],["gust","pGust"],["tmin","pTmin"],["tmax","pTmax"],["precip","pPrecip"],["vis","pVis"],["sats","pSats"],["kp","pKp"]];
+const profSum = p => t("profSum",{a:isNum(p.alt)?p.alt:"—", w:isNum(p.wind)?fw(p.wind)+" "+UNIT_LBL[S.unit]:"—"});
 function renderProfiles(){
-  $("#profiles").innerHTML = S.profiles.map(p=>`<div class="profile" data-id="${p.id}">
+  $("#profiles").innerHTML = S.profiles.map(p=>`<div class="profile${S.openProf===p.id?" open":""}" data-id="${p.id}">
+    <button type="button" class="phead" data-toggle><span class="ptxt"><span class="pl1"><span class="pname">${esc(p.name)}</span>${p.id===S.active?`<span class="tag act">${esc(t("active"))}</span>`:""}</span><span class="psum">${esc(profSum(p))}</span></span><span class="chev"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></button>
+    <div class="pbody">
     <div class="row"><input type="text" data-f="name" value="${esc(p.name)}" style="flex:1;font-weight:600">
       <label class="chk"><input type="radio" name="act" ${p.id===S.active?"checked":""} data-act> ${esc(t("active"))}</label>
       ${S.profiles.length>1?`<button class="btn danger" data-del>${esc(t("del"))}</button>`:""}</div>
     <div class="fields">${PF.map(([k,l])=>`<label>${esc(t(l))}<input type="number" data-f="${k}" value="${p[k]}"></label>`).join("")}
       <label>${esc(t("pHeights"))}<input type="text" data-f="heights" value="${esc((p.heights&&p.heights.length?p.heights:[30,60,120]).join(", "))}" placeholder="30, 60, 120"></label>
-      <label class="chk" style="align-self:end"><input type="checkbox" data-f="night" ${p.night?"checked":""}> ${esc(t("pNight"))}</label></div></div>`).join("");
+      <label class="chk" style="align-self:end"><input type="checkbox" data-f="night" ${p.night?"checked":""}> ${esc(t("pNight"))}</label></div></div></div>`).join("");
   $$("#profiles .profile").forEach(div=>{
     const p=S.profiles.find(x=>x.id===div.dataset.id);
     div.querySelectorAll("[data-f]").forEach(inp=>inp.onchange=()=>{
       const f=inp.dataset.f; p[f]= f==="name"?inp.value : f==="night"?inp.checked : f==="heights"?parseHeights(inp.value) : (inp.value===""?null:+inp.value);
       if (f==="heights") inp.value = (p.heights.length?p.heights:[30,60,120]).join(", ");
+      div.querySelector(".pname").textContent=p.name; div.querySelector(".psum").textContent=profSum(p);
       LS.set("profiles",S.profiles); renderAll();
     });
-    div.querySelector("[data-act]").onchange=()=>{ S.active=p.id; LS.set("active",p.id); renderAll(); };
+    div.querySelector("[data-toggle]").onclick=e=>{ e.stopPropagation(); S.openProf = S.openProf===p.id ? null : p.id; renderProfiles(); };
+    div.querySelector("[data-act]").onchange=()=>{ S.active=p.id; LS.set("active",p.id); renderAll(); $$("#profiles .tag.act").forEach(x=>x.remove()); div.querySelector(".pname").insertAdjacentHTML("afterend",`<span class="tag act">${esc(t("active"))}</span>`); };
     const del=div.querySelector("[data-del]"); if (del) del.onclick=()=>{ S.profiles=S.profiles.filter(x=>x!==p); if (S.active===p.id) S.active=S.profiles[0].id; LS.set("profiles",S.profiles); LS.set("active",S.active); renderProfiles(); renderAll(); };
   });
 }
@@ -1423,7 +1444,7 @@ function switchTab(tb){
   $$("nav button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tb));
   $$("main > section").forEach(s=>s.classList.toggle("hidden",s.id!=="tab-"+tb));
   if (tb==="mapa") initMap();
-  if (tb==="ajustes") renderProfiles();
+  if (tb==="ajustes"){ S.openProf=null; renderProfiles(); }
   window.scrollTo(0,0);
 }
 
@@ -1459,7 +1480,9 @@ function boot(){
   $("#setMask").onchange=async e=>{ S.mask=+e.target.value; LS.set("mask",S.mask); if(S.wx){ await computeSats(); renderAll(); } };
   [["cGps","gps"],["cGal","gal"],["cGlo","glo"],["cBds","bds"]].forEach(([id,k])=>{ $("#"+id).checked=!!S.consts[k];
     $("#"+id).onchange=async e=>{ S.consts[k]=e.target.checked; LS.set("consts",S.consts); if(S.wx){ S.sats=null; renderAll(); await computeSats(); renderAll(); } }; });
-  $("#addProf").onclick=()=>{ const p={...defaultProfiles()[0], id:"p"+Date.now(), name:t("newAircraft")}; S.profiles.push(p); LS.set("profiles",S.profiles); renderProfiles(); renderProfSel(); };
+  $("#addProf").onclick=e=>{ e.stopPropagation(); const p={...defaultProfiles()[0], id:"p"+Date.now(), name:t("newAircraft")}; S.profiles.push(p); LS.set("profiles",S.profiles); S.openProf=p.id; renderProfiles(); renderProfSel(); };
+  // tocar en cualquier otro sitio de Ajustes recoge la ficha de aparato abierta
+  $("#tab-ajustes").addEventListener("click", e=>{ if (S.openProf && !e.target.closest(".profile.open")){ S.openProf=null; renderProfiles(); } });
   $("#baseSel").value = LS.get("base","ign"); if (!$("#baseSel").value) $("#baseSel").value="ign";
   $("#baseSel").onchange=e=>{ LS.set("base",e.target.value); if(!map) return; Object.values(bases).forEach(l=>map.removeLayer(l)); bases[e.target.value].addTo(map); };
   $("#shareBtn").onclick=async()=>{

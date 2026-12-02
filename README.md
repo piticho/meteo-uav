@@ -19,7 +19,7 @@ Previsión meteorológica gratuita para volar drones y aeromodelos: sin publicid
 - **NOTAM de ENAIRE**: los muestra en el mapa y avisa de los que están vigentes a la hora y en el punto elegidos.
 - **Zonas medioambientales** (espacios naturales protegidos y ZEPA), a título informativo.
 - **Mapas del IGN**: mapa base y ortofoto, con **radar de lluvia** opcional (últimas 2 horas).
-- **Favoritos con nombre** y aparatos con sus propios límites. Todo se guarda solo en tu navegador.
+- **Favoritos con nombre** y aparatos con sus propios límites, en fichas que se despliegan al tocarlas. Todo se guarda solo en tu navegador.
 - **Enlace para compartir** que abre la app directamente en un sitio.
 - Si al abrirla estás lejos del último sitio usado, **te propone tu ubicación actual**.
 - Disponible en **español e inglés**, con viento en km/h, m/s o nudos.
@@ -68,3 +68,7 @@ Features:
 All data stays in your browser.
 
 The app is for information only. The pilot is responsible for the decision to fly and for complying with regulations.
+
+---
+
+Por Santiago Luria.
